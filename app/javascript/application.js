@@ -7,7 +7,8 @@ import "semantic-ui"
 
 window.$ = window.jQuery = globalThis.$ || globalThis.jQuery
 
-$(function () {
-  console.log("DOM ready, $ exists:", !!window.$)
+document.addEventListener('turbo:load', () => {
+  console.log("Turbo loaded, initializing jQuery components")
   $('.ui.dropdown').dropdown()
 })
+

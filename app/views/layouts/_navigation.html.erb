@@ -1,0 +1,23 @@
+<a class="active item">
+  Home
+</a>
+<a class="item">
+  Messages
+</a>
+<div class="right menu">
+<% if logged_in? %>
+  <div class="item">
+    <%= button_to logout_path, method: :delete, form: { class: "ui primary button inline-form" }, data: { turbo_confirm: "Are you sure you want to logout?" } do %>
+      Logout
+    <% end %>
+  </div>
+<% else %>
+   <div class="item">
+      <%= link_to "SignUp", "#", class: "ui primary button" %>
+  </div>
+  <div class="item">
+    <%= link_to "Login", login_path, class: "ui primary button" %>
+  </div>
+<% end %>
+
+</div>

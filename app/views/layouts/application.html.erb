@@ -18,37 +18,21 @@
     <link rel="apple-touch-icon" href="/icon.png">
 
     <%# Includes all stylesheet files in app/assets/stylesheets %>
+    <%= tag.link href: "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css", rel: "stylesheet" %>
     <%= stylesheet_link_tag "vendor/semantic.min", media: "all", "data-turbo-track": "reload" %>
     <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
     <%= javascript_importmap_tags %>
   </head>
 
   <body>
+    <!-- Navigation -->
     <div class="ui large inverted menu">
       <div class="ui container">
-        <a class="active item">
-          Home
-        </a>
-        <a class="item">
-          Messages
-        </a>
-        <div class="right menu">
-          <div class="ui dropdown item">
-            Language <i class="dropdown icon"></i>
-            <div class="menu">
-              <a class="item">English</a>
-              <a class="item">Russian</a>
-              <a class="item">Spanish</a>
-            </div>
-          </div>
-          <div class="item">
-              <div class="ui primary button">Sign Up</div>
-          </div>
-        </div>
+        <%= render "layouts/navigation" %>
       </div>
     </div>
-    <div class="ui container">
+
       <%= yield %>
-    </div>
   </body>
+
 </html>

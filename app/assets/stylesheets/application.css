@@ -8,3 +8,135 @@
  *
  * Consider organizing styles into separate files for maintainability.
  */
+#chat-messages .comment .content {
+  font-size: 1rem;
+}
+
+#chat-messages {
+  background-color: #f9f9f9;
+  padding: 1em;
+  border-radius: 0 0 10px 10px;
+}
+
+.ui.segment input {
+  font-size: 1em;
+}
+
+.ui.menu .item {
+  font-size: 1.1em;
+}
+.round-icon-wrapper {
+  background-color: black;
+  border-radius: 50%;
+  padding: 20px;
+  display: inline-flex;     /* use flex to center icon */
+  align-items: center;
+  justify-content: center;
+  width: 5.5rem;            /* fixed width & height for perfect circle */
+  height: 5.5rem;
+}
+
+.round-icon-wrapper i {
+  color: white !important;
+  font-size: 3rem;          /* icon size */
+  line-height: 1;
+}
+
+/* ///////////////////////////////////////////////////////////////////////////////////////////// */
+
+/* LOGIN CARD STYLING */
+#login-segment {
+  border-radius: 12px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+  padding: 3.5rem 2.5rem;
+  max-width: 600px;
+  width: 100%;
+  margin: auto;
+  background: #fff;
+}
+
+/* HEADINGS */
+#welcome-header {
+  font-weight: 700;
+  font-size: 1.75rem;
+  margin-bottom: 0.4rem;
+  text-align: center;
+}
+
+#subheader {
+  font-size: 1rem;
+  color: #555;
+  margin-bottom: 2rem;
+  text-align: center;
+}
+
+/* FORM BUTTON */
+.gradient-button {
+  background: linear-gradient(to right, #a64bf4, #1ccfc9) !important;
+  color: white !important;
+  font-weight: 600;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0.9rem 1rem !important;
+  font-size: 1rem;
+  border-radius: 6px !important;
+  transition: opacity 0.2s ease;
+}
+
+.gradient-button:hover {
+  opacity: 0.9;
+}
+
+/* SIGNUP LINK BELOW FORM */
+#signup-link {
+  font-size: 0.9rem;
+  color: #777;
+  margin-top: 1.8rem;
+  text-align: center;
+}
+
+#signup-link .signup-link {
+  font-weight: 600;
+  color: black;
+  text-decoration: none;
+}
+
+#signup-link .signup-link:hover {
+  text-decoration: underline;
+}
+
+/* DIVIDER TEXT */
+#divider-text {
+  font-size: 0.85rem;
+  color: #999;
+  margin-top: 2.2rem;
+  margin-bottom: 1.5rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* GOOGLE BUTTON */
+#google-button {
+  background-color: #ea4335 !important;
+  color: white !important;
+  font-weight: 600 !important;
+  padding: 0.9rem 1rem !important;
+  font-size: 1rem !important;
+  border-radius: 6px !important;
+}
+
+#google-button:hover {
+  background-color: #c23328 !important;
+}
+
+.inline-form > button {
+  all: unset;            /* remove default button styles */
+  cursor: pointer;
+  display: inline-block;
+  width: 100%;
+  height: 100%;
+  text-align: center;
+  color: inherit;
+  font: inherit;
+  user-select: none;
+}

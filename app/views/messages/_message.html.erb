@@ -1,0 +1,39 @@
+<% if message.user != current_user %>
+  <!-- Incoming Message -->
+  <div class="comment" style="margin-bottom: 1.5em; display: flex; align-items: flex-start;">
+    <a class="avatar" style="margin-right: 1em;">
+      <img src="https://semantic-ui.com/images/avatar/small/matt.jpg" />
+    </a>
+
+    <div class="ui card fluid" style="flex: 1; box-shadow: 0 2px 8px rgba(0,0,0,0.1); border-radius: 8px; margin-top: 0;">
+      <div class="content">
+        <a class="header"><%= message.user.username %></a>
+        <div class="meta" style="margin-top: 0.2em; color: gray; font-size: 0.9em;">
+          <%= message.created_at.strftime("%-I:%M %p") %>
+        </div>
+        <div class="description" style="margin: 1em 0;">
+          <p><%= message.body %></p>
+        </div>
+      </div>
+    </div>
+  </div>
+<% else %>
+  <!-- Outgoing Message -->
+  <div class="comment" style="margin-bottom: 1.5em; display: flex; align-items: flex-start; justify-content: flex-end;">
+    <div class="ui card fluid" style="flex: 1; max-width: 80%; box-shadow: 0 2px 8px rgba(0,0,0,0.1); border-radius: 8px; margin-top: 0;">
+      <div class="content">
+        <a class="header" style="text-align: right; display: block;">You</a>
+        <div class="meta" style="margin-top: 0.2em; color: gray; font-size: 0.9em; text-align: right;">
+          <%= message.created_at.strftime("%-I:%M %p") %>
+        </div>
+        <div class="description" style="margin: 1em 0; text-align: right;">
+          <p><%= message.body %></p>
+        </div>
+      </div>
+    </div>
+
+    <a class="avatar" style="margin-left: 1em;">
+      <img src="https://semantic-ui.com/images/avatar/small/jenny.jpg" />
+    </a>
+  </div>
+<% end %>

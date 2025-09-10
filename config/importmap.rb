@@ -6,3 +6,6 @@ pin_all_from "app/javascript/controllers", under: "controllers"
 
 pin "jquery", to: "vendor/jquery.min.js"
 pin "semantic-ui", to: "vendor/semantic.min.js"
+pin "bootstrap", to: "https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"
+pin "@rails/actioncable", to: "actioncable.esm.js"
+pin_all_from "app/javascript/channels", under: "channels"

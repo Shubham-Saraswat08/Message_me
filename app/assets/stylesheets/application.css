@@ -140,3 +140,88 @@
   font: inherit;
   user-select: none;
 }
+
+.custom-toast {
+  border-left-width: 6px;
+  border-radius: 0.5rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  overflow: hidden;
+  margin-bottom: 1rem;
+}
+/* //////////////////////////////////////////////////////////////////////////////// */
+
+/* Style for dropdown toggle button */
+.dropdown-toggle {
+  color: rgba(0, 0, 0, 0.85);
+  font-weight: bold;
+  background: transparent;
+  border: none;
+  padding: 0;
+  outline: none;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+}
+
+/* Replace Bootstrap caret with a simple semantic UI style caret */
+.dropdown-toggle::after {
+  display: inline-block;
+  margin-left: 0.3em;
+  vertical-align: middle;
+  content: '\25BC'; /* Downward arrow */
+  font-size: 0.6em;
+  color: rgba(0, 0, 0, 0.6);
+  transform: none !important;
+}
+
+/* Dropdown menu styling */
+.dropdown-menu {
+  border-radius: 0.2857rem; /* Semantic UI default */
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.15);
+  border: 1px solid #ddd;
+  padding: 0.5em 0;
+  min-width: 220px;
+  max-height: 240px;
+  overflow-y: auto;
+  background: white;
+}
+
+/* Dropdown items */
+.dropdown-item {
+  padding: 10px 16px;
+  font-weight: normal;
+  display: flex;
+  align-items: center;
+  color: rgba(0, 0, 0, 0.85);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.dropdown-item:hover,
+.dropdown-item:focus {
+  background-color: #f2f2f2;
+  color: rgba(0, 0, 0, 0.9);
+  outline: none;
+  text-decoration: none;
+}
+
+/* Avatar image inside dropdown */
+.dropdown-item img {
+  border-radius: 50%;
+  width: 28px;
+  height: 28px;
+  object-fit: cover;
+  margin-right: 10px;
+}
+
+/* Overlapping avatars on dropdown toggle */
+.dropdown-toggle img {
+  border: 2px solid white;
+  width: 28px;
+  height: 28px;
+  object-fit: cover;
+}
+
+/* Overlap effect for toggle avatars */
+.dropdown-toggle img + img {
+  margin-left: -8px;
+}

@@ -20,6 +20,7 @@
     <%# Includes all stylesheet files in app/assets/stylesheets %>
     <%= tag.link href: "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css", rel: "stylesheet" %>
     <%= stylesheet_link_tag "vendor/semantic.min", media: "all", "data-turbo-track": "reload" %>
+    <%= stylesheet_link_tag "vendor/bootstrap.min", media: "all", "data-turbo-track": "reload" %>
     <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
     <%= javascript_importmap_tags %>
   </head>
@@ -31,7 +32,7 @@
         <%= render "layouts/navigation" %>
       </div>
     </div>
-
+      <%= render "layouts/toster" %>
       <%= yield %>
   </body>
 

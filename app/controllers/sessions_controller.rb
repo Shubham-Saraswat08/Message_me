@@ -1,4 +1,5 @@
 class SessionsController < ApplicationController
+  before_action :logged_in_redirect, only: [ :new, :create ]
   def new
   end
 
@@ -16,5 +17,12 @@ class SessionsController < ApplicationController
   def destroy
     session[:user_id] = nil
     redirect_to login_path, notice: "Logged out successfully."
+  end
+
+  private
+  def logged_in_redirect
+    if logged_in?
+      redirect_to root_path, alert: "You are already logged in."
+    end
   end
 end

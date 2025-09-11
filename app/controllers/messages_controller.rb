@@ -3,10 +3,16 @@ class MessagesController < ApplicationController
 
   def create
     @message = current_user.messages.build(message_params)
-    
+
     if @message.save
       ActionCable.server.broadcast("chatroom_channel", {
-        message: render_to_string(partial: "message", locals: { message: @message }, formats: [:html])
+        message: {
+          id: @message.id,
+          body: @message.body,
+          username: @message.user.username,
+          user_id: @message.user.id,
+          created_at: @message.created_at.strftime("%-I:%M %p")
+        }
       })
       head :ok
     else

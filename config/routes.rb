@@ -3,10 +3,12 @@ Rails.application.routes.draw do
   post "login", to: "sessions#create"
   delete "logout", to: "sessions#destroy"
   post "messages", to: "messages#create"
+  get "signup", to: "users#new"
+  post "signup", to: "users#create"
 
   root "chatbox#index"
 
-  mount ActionCable.server => '/cable'
+  mount ActionCable.server => "/cable"
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
   # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.

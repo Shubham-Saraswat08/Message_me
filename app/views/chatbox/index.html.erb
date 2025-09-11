@@ -48,32 +48,41 @@
 
               <!-- Dropdown menu -->
               <ul 
-                class="dropdown-menu dropdown-menu-end" 
-                aria-labelledby="userDropdown" 
-                style="max-height: 240px; overflow-y: auto; min-width: 220px;"
-              >
-                <% @users.each do |user| %>
-                  <% avatar_number = (user.id % 8).zero? ? 8 : (user.id % 8) %>
-                  <li>
-                    <a href="#" class="dropdown-item d-flex align-items-center">
-                      <img 
-                        src="https://bootdey.com/img/Content/avatar/avatar<%= avatar_number %>.png" 
-                        alt="User avatar" 
-                        class="rounded-circle me-2" 
-                        style="width: 28px; height: 28px;"
-                      >
-                      <%= user.username %>
-                    </a>
-                  </li>
-                <% end %>
-              </ul>
+                  class="dropdown-menu dropdown-menu-end" 
+                  aria-labelledby="userDropdown" 
+                  style="max-height: 240px; overflow-y: auto; min-width: 220px;"
+                >
+                  <% @users.each do |user| %>
+                    <% avatar_number = (user.id % 8).zero? ? 8 : (user.id % 8) %>
+                    <li>
+                      <a href="#" class="dropdown-item d-flex align-items-center justify-content-between">
+                        <div class="d-flex align-items-center">
+                          <img 
+                            src="https://bootdey.com/img/Content/avatar/avatar<%= avatar_number %>.png" 
+                            alt="User avatar" 
+                            class="rounded-circle me-2" 
+                            style="width: 28px; height: 28px;"
+                          >
+                          <%= user.username %>
+                        </div>
+
+                        <!-- Status icon -->
+                        <% if user.is_active %>
+                          <i class="green circle icon" title="Active"></i>
+                        <% else %>
+                          <i class="red circle icon" title="Inactive"></i>
+                        <% end %>
+                      </a>
+                    </li>
+                  <% end %>
+                </ul>
             </div>
           </div>
         </div>
 
         <!-- Scrollable Messages -->
         <div id="chat-messages" class="ui segment" style="flex: 1; overflow-y: auto; border: none; padding: 1.5em;">
-          <%= render @messages %>
+          <%= render @messages%>
         </div>
 
         <!-- Input stays at bottom -->
@@ -97,16 +106,13 @@
           <div class="header">Online Users</div>
         </div>
         <div class="content">
-          <div class="ui relaxed divided list">
-            <div class="item">
-              <i class="green circle icon"></i>
-              <div class="content">Alice</div>
-            </div>
-            <div class="item">
-              <i class="green circle icon"></i>
-              <div class="content">Bob</div>
-            </div>
-            <!-- Add more users here -->
+          <div id="active-users-list" class="ui relaxed divided list">
+            <% @active_users.each do |user| %>
+              <div class="item">
+                <i class="green circle icon"></i>
+                <div class="content"><%= user.username %></div>
+              </div>
+            <% end %>
           </div>
         </div>
       </div>

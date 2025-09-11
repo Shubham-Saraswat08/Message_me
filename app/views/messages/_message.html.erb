@@ -2,9 +2,9 @@
   <!-- Incoming Message -->
   <div class="comment" style="margin-bottom: 1.5em; display: flex; align-items: flex-start;">
     <a class="avatar" style="margin-right: 1em;">
-      <img src="https://semantic-ui.com/images/avatar/small/matt.jpg" />
+        <% avatar_number = (message.user.id % 8).zero? ? 8 : (message.user.id % 8) %>
+        <img src="https://bootdey.com/img/Content/avatar/avatar<%= avatar_number %>.png" alt="User avatar" style="width: 48px; height: 48px;" />
     </a>
-
     <div class="ui card fluid" style="flex: 1; box-shadow: 0 2px 8px rgba(0,0,0,0.1); border-radius: 8px; margin-top: 0;">
       <div class="content">
         <a class="header"><%= message.user.username %></a>
@@ -33,7 +33,8 @@
     </div>
 
     <a class="avatar" style="margin-left: 1em;">
-      <img src="https://semantic-ui.com/images/avatar/small/jenny.jpg" />
+      <% avatar_number = (message.user.id % 8).zero? ? 8 : (message.user.id % 8) %>
+      <img src="https://bootdey.com/img/Content/avatar/avatar<%= avatar_number %>.png" alt="User avatar" style="width: 48px; height: 48px;" />
     </a>
   </div>
 <% end %>
